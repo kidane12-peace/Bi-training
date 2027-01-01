@@ -1,7 +1,7 @@
 
 import streamlit as st
 
-st.title("My Python Calculator")
+st.title("Simple calculator operation")
 
 st.write("Perform basic mathematical calculations")
 
