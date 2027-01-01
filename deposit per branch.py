@@ -6,7 +6,7 @@ st.set_page_config(
     page_icon="🏦"
 )
 
-st.title("🏦 Bank Customer Classification")
+st.title("🏦 Bank Customer Churn Analysis")
 st.write("Predict whether a customer is likely to leave the bank.")
 
 st.header("Customer Information")
