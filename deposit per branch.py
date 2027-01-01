@@ -1,9 +1,9 @@
 
 import streamlit as st
 
-st.set_page_config(page_title="Customer Prediction", page_icon="🏦")
+st.set_page_config(page_title="Customer Churn predection", page_icon="🏦")
 
-st.title("🏦 Bank Customer Prediction")
+st.title("🏦 Bank Customer Classification")
 st.write("Predict whether a customer is likely to leave the bank.")
 
 st.header("Customer Information")
