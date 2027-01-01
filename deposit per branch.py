@@ -1,15 +1,14 @@
-# Branch deposit values
-april_deposit = 150000000
-may_deposit = 165000000
+# Simple calculations
 
-# Calculate deposit growth
-growth = may_deposit - april_deposit
+a = 20
+b = 10
 
-# Calculate growth percentage
-growth_percentage = (growth / april_deposit) * 100
+addition = a + b
+subtraction = a - b
+multiplication = a * b
+division = a / b
 
-# Display results
-print("April Deposit:", april_deposit)
-print("May Deposit:", may_deposit)
-print("Deposit Growth:", growth)
-print("Growth Percentage:", round(growth_percentage, 2), "%")
+print("Addition:", addition)
+print("Subtraction:", subtraction)
+print("Multiplication:", multiplication)
+print("Division:", division)
