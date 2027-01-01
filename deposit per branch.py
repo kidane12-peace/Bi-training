@@ -1,42 +1,31 @@
 
 import streamlit as st
 
-st.title("Simple calculator operation")
+st.title("My First Python Application")
 
-st.write("Perform basic mathematical calculations")
+st.subheader("Simple Calculator")
 
-# Enter numbers
-num1 = st.number_input("Enter first number", value=0.0)
-num2 = st.number_input("Enter second number", value=0.0)
+num1 = st.number_input("Enter first number")
+num2 = st.number_input("Enter second number")
 
-# Select operation
 operation = st.selectbox(
-    "Choose calculation",
-    ["Addition (+)", "Subtraction (-)", "Multiplication (*)", "Division (/)", "Sum"]
+    "Select operation",
+    ["Addition", "Subtraction", "Multiplication", "Division"]
 )
 
-# Calculate
 if st.button("Calculate"):
 
-    if operation == "Addition (+)":
+    if operation == "Addition":
         result = num1 + num2
 
-    elif operation == "Subtraction (-)":
+    elif operation == "Subtraction":
         result = num1 - num2
 
-    elif operation == "Multiplication (*)":
+    elif operation == "Multiplication":
         result = num1 * num2
 
-    elif operation == "Division (/)":
-        if num2 != 0:
-            result = num1 / num2
-        else:
-            st.error("Cannot divide by zero!")
-            result = None
+    elif operation == "Division":
+        result = num1 / num2 if num2 != 0 else "Cannot divide by zero"
 
-    elif operation == "Sum":
-        result = num1 + num2
-
-    if result is not None:
-        st.success(f"Result: {result}")
+    st.success(f"Result: {result}")
 
