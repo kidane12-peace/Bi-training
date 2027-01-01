@@ -1,40 +1,50 @@
 
 import streamlit as st
 
-st.set_page_config(page_title="Customer Churn predection", page_icon="🏦")
+st.set_page_config(
+    page_title="Customer Churn Prediction",
+    page_icon="🏦"
+)
 
 st.title("🏦 Bank Customer Classification")
 st.write("Predict whether a customer is likely to leave the bank.")
 
 st.header("Customer Information")
 
-age = st.number_input("Customer Age", min_value=18, max_value=100, value=30)
+# Customer Age
+age = st.selectbox(
+    "Customer Age",
+    list(range(18, 101)),
+    index=12
+)
 
-balance = st.number_input(
+# Account Balance
+balance = st.selectbox(
     "Account Balance (ETB)",
-    min_value=0.0,
-    value=10000.0
+    [0, 1000, 5000, 10000, 20000, 50000,
+     100000, 200000, 500000, 1000000]
 )
 
-tenure = st.number_input(
+# Years with Bank
+tenure = st.selectbox(
     "Years with Bank",
-    min_value=0,
-    max_value=50,
-    value=3
+    list(range(0, 51)),
+    index=3
 )
 
-products = st.number_input(
+# Number of Products
+products = st.selectbox(
     "Number of Bank Products",
-    min_value=1,
-    max_value=10,
-    value=2
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 )
 
+# Active Customer
 active = st.selectbox(
     "Is the Customer Active?",
     ["Yes", "No"]
 )
 
+# Complaints
 complaints = st.selectbox(
     "Has the Customer Made Complaints?",
     ["Yes", "No"]
