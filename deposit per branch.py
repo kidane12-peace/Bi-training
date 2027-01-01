@@ -3,13 +3,25 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Customer Churn Prediction",
-    page_icon="🏦"
+    page_icon="🏦",
+    layout="centered"
 )
 
-st.title("🏦 Bank Customer Churn Analysis")
+# Blue Main Title
+st.markdown("""
+<h1 style='color: #1565C0; text-align: center;'>
+    🏦 Bank Customer Churn Analysis
+</h1>
+""", unsafe_allow_html=True)
+
 st.write("Predict whether a customer is likely to leave the bank.")
 
-st.header("Customer Information")
+# Customer Information
+st.markdown("""
+<h3 style='color: #1565C0;'>
+Customer Information
+</h3>
+""", unsafe_allow_html=True)
 
 # Customer Age
 age = st.selectbox(
@@ -50,6 +62,7 @@ complaints = st.selectbox(
     ["Yes", "No"]
 )
 
+# Prediction
 if st.button("Predict Customer Churn"):
 
     risk_score = 0
@@ -69,15 +82,27 @@ if st.button("Predict Customer Churn"):
     if balance == 0:
         risk_score += 1
 
-    st.subheader("Prediction Result")
+    st.markdown("""
+    <h3 style='color: #1565C0;'>
+    Prediction Result
+    </h3>
+    """, unsafe_allow_html=True)
 
     if risk_score >= 4:
-        st.error("High Risk: Customer is likely to leave the bank.")
+        st.error(
+            "High Risk: Customer is likely to leave the bank."
+        )
 
     elif risk_score >= 2:
-        st.warning("Medium Risk: Customer may leave the bank.")
+        st.warning(
+            "Medium Risk: Customer may leave the bank."
+        )
 
     else:
-        st.success("Low Risk: Customer is likely to remain with the bank.")
+        st.success(
+            "Low Risk: Customer is likely to remain with the bank."
+        )
 
     st.write("Customer Risk Score:", risk_score)
+
+    st.progress(min(risk_score / 7, 1.0))
